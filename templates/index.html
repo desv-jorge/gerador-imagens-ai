@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pollinations AI - Gerador de Imagens</title>
+    <!-- Fonte Inter do Google Fonts para design elegante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Arquivo de folha de estilos -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Crie Imagens Incríveis</h1>
+            <p>Ative a inteligência artificial buscando por qualquer palavra.</p>
+        </header>
+
+        <section class="controls">
+            <div class="input-group">
+                <input type="text" id="input_palavra" placeholder="Ex: cachorro usando óculos no espaço" autocomplete="off">
+                <button id="btn_gerar_imagem">Gerar Imagem</button>
+            </div>
+        </section>
+
+        <!-- Esta hierarquia (Stack) sobrepõe as camadas visuais -->
+        <section class="image-area">
+            <!-- A Caixa (Container) Inicial -->
+            <div id="caixa_aguardando" class="box-placeholder visible">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <p>Aguardando Palavra...</p>
+            </div>
+
+            <!-- Imagem que será carregada escondida no início -->
+            <!-- Na etapa 5 e 7: mostrar quando exibir=true e a imagem carregar -->
+            <img id="imagem_gerada" src="" referrerpolicy="no-referrer" alt="Imagem gerada por Inteligência Artificial" class="hidden">
+            
+            <!-- Indicador de carregamento sutil -->
+            <div id="loading_spinner" class="loading hidden">Gerando mágica...</div>
+        </section>
+    </div>
+
+    <!-- Script de lógica do app -->
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
