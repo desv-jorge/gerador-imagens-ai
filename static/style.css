@@ -180,3 +180,34 @@ button:active {
     backdrop-filter: blur(4px);
     bottom: 1rem;
 }
+
+/* Responsividade para Smartphones e Telas Menores */
+@media (max-width: 600px) {
+    body {
+        padding: 1rem; /* Adiciona respiro nas bordas laterais do celular */
+    }
+
+    .app-container {
+        padding: 1.5rem; /* Diminui o espaçamento interno do card */
+        border-radius: 16px; /* Borda mais condizente com mobile */
+        gap: 1.5rem;
+    }
+
+    .app-header h1 {
+        font-size: 1.5rem; /* Título mais compacto */
+    }
+
+    .app-header p {
+        font-size: 0.85rem;
+    }
+
+    .input-group {
+        flex-direction: column; /* Coloca o input em cima e botão em baixo */
+        gap: 1rem;
+    }
+
+    button {
+        padding: 1rem;
+        width: 100%; /* Botão com largura total para toque facilitado */
+    }
+}
